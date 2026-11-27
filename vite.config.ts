@@ -11,6 +11,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        filename: 'service-worker.js',
         includeAssets: [
           'icon.svg',
           'apple-touch-icon.png',
