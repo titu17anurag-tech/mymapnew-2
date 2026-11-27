@@ -10,19 +10,19 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200">
+    <section id="faq" className="py-14 lg:py-24 bg-[#F4F1EE] dark:bg-[#1A1614] border-b border-[#574D46]/15 dark:border-[#F4F1EE]/15 transition-colors duration-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2 flex items-center justify-center gap-1.5">
-            <HelpCircle className="w-4 h-4 text-amber-500" />
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#574D46]/75 dark:text-amber-300 mb-2 flex items-center justify-center gap-1.5">
+            <HelpCircle className="w-4 h-4 text-[#574D46] dark:text-amber-300" />
             <span>Got Questions? We Have Answers</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-balance">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#574D46] dark:text-[#F4F1EE] tracking-tight text-balance">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
             Everything you need to know about our ₹499 floor plans, customization process, and delivery.
           </p>
         </div>
@@ -34,22 +34,22 @@ export const FAQ: React.FC = () => {
             return (
               <div
                 key={faq.q}
-                className="rounded-xl border border-slate-200 bg-white overflow-hidden transition-all shadow-2xs"
+                className="rounded-xl border border-[#574D46]/15 dark:border-[#F4F1EE]/15 bg-white dark:bg-[#26211D] overflow-hidden transition-all shadow-2xs"
               >
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-amber-600 transition-colors cursor-pointer"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-[#574D46] dark:text-[#F4F1EE] hover:opacity-80 transition-opacity cursor-pointer"
                 >
                   <span className="text-sm sm:text-base">{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-amber-500 shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#574D46] dark:text-amber-300 shrink-0" />
                   ) : (
                     <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />
                   )}
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-[#F4F1EE]/10 pt-3">
                     {faq.a}
                   </div>
                 )}

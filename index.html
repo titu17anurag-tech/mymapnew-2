@@ -3,17 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyMap.co.in - Custom House Floor Plans & 3D Design</title>
-    <meta name="description" content="Get your complete custom house floor plan online starting at ₹499/-. Professional 2D architectural CAD drawings, 3D isometric designs, approval-ready floor plans and direct WhatsApp delivery." />
-    <meta property="og:title" content="MyMap.co.in - Custom House Floor Plans & 3D Design" />
-    <meta property="og:description" content="Get your complete custom house floor plan online starting at ₹499/-. Professional 2D architectural CAD drawings, 3D isometric designs, approval-ready floor plans and direct WhatsApp delivery." />
+    <meta name="theme-color" content="#574D46" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MyMap" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>MyMap.co.in — Architect for All | Custom House Floor Plans</title>
+    <meta name="description" content="Architect for All — Get your complete custom house floor plan online starting at ₹499/-. Professional 2D architectural CAD drawings, 3D isometric designs, approval-ready floor plans and direct WhatsApp delivery." />
+    <meta property="og:title" content="MyMap.co.in — Architect for All | Custom House Floor Plans" />
+    <meta property="og:description" content="Architect for All — Get your complete custom house floor plan online starting at ₹499/-. Professional 2D architectural CAD drawings, 3D isometric designs, approval-ready floor plans and direct WhatsApp delivery." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mymap_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-900">
+  <body class="bg-[#F4F1EE] text-[#574D46] dark:bg-[#1A1614] dark:text-[#F4F1EE] antialiased selection:bg-[#574D46] selection:text-[#F4F1EE] dark:selection:bg-[#F4F1EE] dark:selection:text-[#574D46] transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

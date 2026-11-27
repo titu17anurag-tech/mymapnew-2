@@ -13,7 +13,8 @@ import {
   ArrowRight,
   Building2,
   HardHat,
-  Home
+  Home,
+  Mail,
 } from 'lucide-react';
 
 interface AssociatePartnerProps {
@@ -75,12 +76,12 @@ I am interested in becoming an Associate Partner for my area. Please share partn
   ];
 
   return (
-    <section id="partner" className="py-16 lg:py-24 bg-slate-900 text-white relative overflow-hidden">
+    <section id="partner" className="py-14 lg:py-24 bg-[#574D46] dark:bg-[#1E1A17] text-[#F4F1EE] relative overflow-hidden transition-colors duration-200">
       {/* Background blueprint decorative pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(#38bdf8 1px, transparent 1px), linear-gradient(90deg, #38bdf8 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(#F4F1EE 1px, transparent 1px), linear-gradient(90deg, #F4F1EE 1px, transparent 1px)`,
           backgroundSize: '28px 28px'
         }}
       />
@@ -88,29 +89,29 @@ I am interested in becoming an Associate Partner for my area. Please share partn
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F1EE]/10 border border-[#F4F1EE]/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
             <Users className="w-3.5 h-3.5" />
             <span>National Associate Partner Network</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight text-balance">
-            Partner With MyMap in <span className="text-amber-400">Your Area</span>
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#F4F1EE] tracking-tight text-balance">
+            Partner With MyMap in <span className="text-amber-300">Your Area</span>
           </h2>
 
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Open for all cities, towns, tehsils, and rural areas across India. Join our nationwide network of Civil Engineers, Contractors, Brokers, and Designers to offer digital floor plans & 3D elevations.
+          <p className="mt-4 text-[#F4F1EE]/80 text-sm sm:text-base leading-relaxed">
+            Open for all cities, towns, tehsils, and rural areas across India. Join our nationwide network of Civil Engineers, Contractors, Brokers, and Designers to offer digital floor plans &amp; 3D elevations.
           </p>
         </div>
 
         {/* 4 Partner Types Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-12 sm:mb-16">
           {partnerTypes.map((pt) => {
             const Icon = pt.icon;
             return (
               <div
                 key={pt.title}
-                className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-400/60 transition-all duration-300 group"
+                className="bg-[#463E38] dark:bg-[#2B2521] border border-white/15 dark:border-[#F4F1EE]/15 rounded-2xl p-5 sm:p-6 flex flex-col justify-between hover:border-amber-400/60 transition-all duration-300 group"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-amber-400/10 text-amber-400 border border-amber-400/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -141,7 +142,7 @@ I am interested in becoming an Associate Partner for my area. Please share partn
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Why Partner With MyMap */}
-          <div className="lg:col-span-5 bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 bg-[#3E3631] dark:bg-[#221D1A] p-6 sm:p-8 rounded-2xl border border-white/15 dark:border-[#F4F1EE]/15 flex flex-col justify-between space-y-6">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
                 Associate Program Highlights
@@ -149,7 +150,7 @@ I am interested in becoming an Associate Partner for my area. Please share partn
               <h3 className="text-2xl font-bold text-white tracking-tight">
                 Why Professionals Across India Work With Us
               </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
                 We handle the technical CAD drawings, structural bye-laws, and 3D rendering. You maintain direct client relationships and earn handsome payouts on every deal.
               </p>
 
@@ -185,7 +186,7 @@ I am interested in becoming an Associate Partner for my area. Please share partn
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#6EA3CA]/20 text-[#8EC2E6] flex items-center justify-center shrink-0 mt-0.5">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
@@ -196,24 +197,24 @@ I am interested in becoming an Associate Partner for my area. Please share partn
               </div>
             </div>
 
-            <div className="pt-6 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+            <div className="pt-6 border-t border-[#F4F1EE]/15 text-xs text-[#F4F1EE]/70 flex items-center justify-between">
               <span>National Coverage: All 28 States & UTs</span>
               <span className="text-amber-400 font-bold">Fast Approval</span>
             </div>
           </div>
 
           {/* Right Column: Interactive Partner Application Form */}
-          <div className="lg:col-span-7 bg-white text-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xl">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-6">
+          <div className="lg:col-span-7 bg-white dark:bg-[#26211D] text-slate-900 dark:text-[#F4F1EE] p-5 sm:p-8 rounded-2xl border border-slate-200 dark:border-[#F4F1EE]/15 shadow-xl dark:[&_label]:text-slate-200 dark:[&_input]:bg-[#1A1614] dark:[&_input]:text-[#F4F1EE] dark:[&_input]:border-[#F4F1EE]/20 dark:[&_select]:bg-[#1A1614] dark:[&_select]:text-[#F4F1EE] dark:[&_select]:border-[#F4F1EE]/20 dark:[&_textarea]:bg-[#1A1614] dark:[&_textarea]:text-[#F4F1EE] dark:[&_textarea]:border-[#F4F1EE]/20">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-[#F4F1EE]/15 mb-6">
               <div>
-                <h3 className="text-xl font-bold text-slate-900">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F4F1EE]">
                   Register as an Associate Partner
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-300 mt-0.5">
                   Takes less than 1 minute. Direct onboarding via WhatsApp Support.
                 </p>
               </div>
-              <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md">
+              <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-transparent dark:border-emerald-700/40 text-xs font-bold px-2.5 py-1 rounded-md">
                 Zero Signup Fee
               </span>
             </div>
@@ -295,7 +296,7 @@ I am interested in becoming an Associate Partner for my area. Please share partn
                   WhatsApp Contact Number *
                 </label>
                 <div className="relative">
-                  <span className="text-xs font-bold text-slate-500 absolute left-3 top-3">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 absolute left-3 top-3">
                     +91
                   </span>
                   <input
@@ -325,28 +326,38 @@ I am interested in becoming an Associate Partner for my area. Please share partn
               </div>
 
               {/* WhatsApp Message Preview */}
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-[11px] font-bold text-slate-600 block mb-1">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#1A1614] border border-slate-200 dark:border-[#F4F1EE]/15">
+                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block mb-1">
                   WhatsApp Application Preview:
                 </span>
-                <pre className="text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-tight max-h-24 overflow-y-auto">
+                <pre className="text-[11px] font-mono text-slate-700 dark:text-slate-300 whitespace-pre-wrap leading-tight max-h-24 overflow-y-auto">
                   {formattedWhatsAppMsg}
                 </pre>
               </div>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>Submit Partner Application on WhatsApp</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {/* Submit Buttons: WhatsApp + Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="submit"
+                  className="py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-black text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Send on WhatsApp</span>
+                </button>
+                <a
+                  href={`mailto:plans@mymap.co.in?subject=${encodeURIComponent(
+                    `Associate Partner Application - ${partnerArea || 'India'}`,
+                  )}&body=${encodeURIComponent(formattedWhatsAppMsg)}`}
+                  className="py-3.5 px-4 bg-[#574D46] dark:bg-amber-400 hover:bg-[#463E38] dark:hover:bg-amber-300 text-[#F4F1EE] dark:text-[#2E2824] font-heading font-black text-xs sm:text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Send on Email</span>
+                </a>
+              </div>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Your application routes directly to our Partner Desk on WhatsApp</span>
+              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>Your application routes directly to our Partner Desk on WhatsApp &amp; Email</span>
               </div>
             </form>
           </div>

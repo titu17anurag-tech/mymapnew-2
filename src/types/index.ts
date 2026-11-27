@@ -20,7 +20,7 @@ export interface FloorPlanItem {
 }
 
 export interface PricingPlan {
-  id: string;
+  id: 'starter' | 'standard' | 'premium-3d';
   name: string;
   price: number;
   originalPrice: number;
@@ -30,6 +30,27 @@ export interface PricingPlan {
   features: string[];
   ctaLabel: string;
 }
+
+export type ReferenceImageCategory =
+  | 'Plot Sketch'
+  | 'Site Photo'
+  | 'Elevation Inspiration'
+  | 'Survey Map';
+
+export interface ReferenceImageItem {
+  id: string;
+  fileName: string;
+  category: ReferenceImageCategory;
+  note: string;
+  sizeLabel: string;
+  previewUrl: string;
+}
+
+export type HouseStyle = 'All Styles' | 'Villa' | 'Modern' | 'Kerala Heritage' | 'Minimalist';
+export type PackageId = 'starter' | 'standard' | 'premium-3d';
+export type PaymentMethod = 'UPI' | 'Card' | 'NetBanking' | 'WhatsApp';
+export type PaymentMode = 'prepaid' | 'whatsapp';
+export type OrderStatus = 'prepaid_submitted' | 'in_progress' | 'completed' | 'cancelled';
 
 export interface UserRequirement {
   plotLength: number;
@@ -47,5 +68,41 @@ export interface UserRequirement {
   clientName: string;
   clientCity: string;
   clientPhone: string;
-  style: 'All Styles' | 'Villa' | 'Modern' | 'Kerala Heritage' | 'Minimalist';
+  clientEmail: string;
+  style: HouseStyle;
+  selectedPackageId: PackageId;
+  imageDeliverables: string[];
+}
+
+export interface PlanOrderRecord {
+  orderId: string;
+  userId: string;
+  userEmail: string;
+  clientName: string;
+  clientPhone: string;
+  clientCity?: string;
+  packageId: PackageId;
+  packageName: string;
+  amountInr: number;
+  paymentMode: PaymentMode;
+  paymentMethod: PaymentMethod;
+  paymentReference: string;
+  paymentStatus: OrderStatus;
+  plotWidthFt: number;
+  plotWidthIn: number;
+  plotLengthFt: number;
+  plotLengthIn: number;
+  totalAreaSqFt: number;
+  facing: 'North' | 'East' | 'West' | 'South';
+  bhk: string;
+  floors: string;
+  style: HouseStyle;
+  vastuPriority: boolean;
+  parkingNeeded: boolean;
+  poojaRoomNeeded: boolean;
+  imageDeliverables: string[];
+  referenceImageSummaries: string[];
+  notes?: string;
+  createdAt?: { seconds: number; nanoseconds: number } | null;
+  updatedAt?: { seconds: number; nanoseconds: number } | null;
 }

@@ -12,19 +12,30 @@ import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { AssociatePartner } from './components/AssociatePartner';
 import { RequirementModal } from './components/RequirementModal';
+import { MyOrdersModal } from './components/MyOrdersModal';
 import { SampleDrawingModal } from './components/SampleDrawingModal';
 import { PlanDetailModal } from './components/PlanDetailModal';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { FloorPlanItem } from './types';
+import { FloatingWhatsApp, AppPlatform } from './components/FloatingWhatsApp';
+import { FloorPlanItem, PackageId, PaymentMode } from './types';
 
 export default function App() {
   const [isRequirementModalOpen, setIsRequirementModalOpen] = useState(false);
+  const [isMyOrdersOpen, setIsMyOrdersOpen] = useState(false);
   const [isSampleModalOpen, setIsSampleModalOpen] = useState(false);
+  const [appModalPlatform, setAppModalPlatform] = useState<AppPlatform | null>(null);
   const [selectedPlanForDetail, setSelectedPlanForDetail] = useState<FloorPlanItem | null>(null);
   const [initialPlanForRequirement, setInitialPlanForRequirement] = useState<string | undefined>(undefined);
+  const [initialPackageId, setInitialPackageId] = useState<PackageId>('starter');
+  const [initialPaymentMode, setInitialPaymentMode] = useState<PaymentMode | undefined>(undefined);
 
-  const handleOpenRequirement = (planTitle?: string) => {
+  const handleOpenRequirement = (
+    planTitle?: string,
+    packageId: PackageId = 'starter',
+    mode?: PaymentMode,
+  ) => {
     setInitialPlanForRequirement(planTitle);
+    setInitialPackageId(packageId);
+    setInitialPaymentMode(mode);
     setIsRequirementModalOpen(true);
   };
 
@@ -32,14 +43,22 @@ export default function App() {
     setIsSampleModalOpen(true);
   };
 
-  const handleSelectPackage = (packageName: string) => {
-    handleOpenRequirement(`Package: ${packageName}`);
+  const handleSelectPackage = (
+    packageName: string,
+    packageId: PackageId,
+    mode: PaymentMode = 'whatsapp',
+  ) => {
+    handleOpenRequirement(`Package: ${packageName}`, packageId, mode);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Top 3-Zone Navigation Bar */}
-      <Navbar onOpenRequirementModal={() => handleOpenRequirement()} />
+    <div className="min-h-screen flex flex-col bg-[#F4F1EE] dark:bg-[#1A1614] text-[#574D46] dark:text-[#F4F1EE] transition-colors duration-200">
+      {/* Top 3-Zone Navigation Bar with Menu Tab */}
+      <Navbar
+        onOpenRequirementModal={() => handleOpenRequirement()}
+        onOpenMyOrders={() => setIsMyOrdersOpen(true)}
+        onOpenAppInstall={(platform) => setAppModalPlatform(platform)}
+      />
 
       <main className="flex-1">
         {/* Hero Section matching the image visual & core ₹499 value prop */}
@@ -72,6 +91,7 @@ export default function App() {
         {/* Transparent ₹499 Pricing Packages */}
         <PricingPackages
           onSelectPackage={handleSelectPackage}
+          onOpenMyOrders={() => setIsMyOrdersOpen(true)}
         />
 
         {/* 100% Vastu Shastra Guidelines & Orientation Section */}
@@ -95,6 +115,15 @@ export default function App() {
         isOpen={isRequirementModalOpen}
         onClose={() => setIsRequirementModalOpen(false)}
         initialPlan={initialPlanForRequirement}
+        initialPackageId={initialPackageId}
+        initialPaymentMode={initialPaymentMode}
+        onOpenMyOrders={() => setIsMyOrdersOpen(true)}
+      />
+
+      <MyOrdersModal
+        isOpen={isMyOrdersOpen}
+        onClose={() => setIsMyOrdersOpen(false)}
+        onStartNewOrder={() => handleOpenRequirement(undefined, 'starter', 'prepaid')}
       />
 
       <SampleDrawingModal
@@ -109,8 +138,12 @@ export default function App() {
         onOrderPlan={(planTitle) => handleOpenRequirement(planTitle)}
       />
 
-      {/* Floating Compact WhatsApp Action Button */}
-      <FloatingWhatsApp onClick={() => handleOpenRequirement()} />
+      {/* Floating Compact iOS/Android App Install & WhatsApp Dock */}
+      <FloatingWhatsApp
+        onClick={() => handleOpenRequirement()}
+        appModalPlatform={appModalPlatform}
+        onChangeAppModalPlatform={setAppModalPlatform}
+      />
     </div>
   );
 }

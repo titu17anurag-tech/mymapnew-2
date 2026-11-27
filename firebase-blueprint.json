@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile for prepaid checkout and order tracking.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User full display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified user email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "description": "10-digit Indian mobile number.",
+          "maxLength": 20
+        },
+        "city": {
+          "type": "string",
+          "description": "User city or state.",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "PlanOrder": {
+      "title": "PlanOrder",
+      "description": "House floor plan requirement and prepaid order submitted by an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Order document identifier.",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Authenticated user email.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "Customer 10-digit WhatsApp/contact phone number.",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "clientCity": {
+          "type": "string",
+          "description": "Customer city and state.",
+          "maxLength": 120
+        },
+        "packageId": {
+          "type": "string",
+          "enum": ["starter", "standard", "premium-3d"],
+          "description": "Selected floor plan package ID."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Selected floor plan package name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amountInr": {
+          "type": "number",
+          "description": "Package amount in INR."
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["prepaid", "whatsapp"],
+          "description": "Chosen order submission/payment flow."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI", "Card", "NetBanking", "WhatsApp"],
+          "description": "Selected payment method."
+        },
+        "paymentReference": {
+          "type": "string",
+          "description": "Client-entered or generated prepaid transaction reference.",
+          "maxLength": 120
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["prepaid_submitted", "in_progress", "completed", "cancelled"],
+          "description": "Current order lifecycle status."
+        },
+        "plotWidthFt": {
+          "type": "number",
+          "description": "Plot width feet component."
+        },
+        "plotWidthIn": {
+          "type": "number",
+          "description": "Plot width inches component (0-11)."
+        },
+        "plotLengthFt": {
+          "type": "number",
+          "description": "Plot length feet component."
+        },
+        "plotLengthIn": {
+          "type": "number",
+          "description": "Plot length inches component (0-11)."
+        },
+        "totalAreaSqFt": {
+          "type": "number",
+          "description": "Calculated total plot area in sq.ft."
+        },
+        "facing": {
+          "type": "string",
+          "enum": ["North", "East", "West", "South"],
+          "description": "Plot main road facing direction."
+        },
+        "bhk": {
+          "type": "string",
+          "enum": ["1 BHK", "2 BHK", "3 BHK", "4 BHK", "Duplex / Villa"],
+          "description": "Bedroom configuration."
+        },
+        "floors": {
+          "type": "string",
+          "enum": ["Ground Floor", "G+1 (Duplex)", "G+2", "G+3"],
+          "description": "Number of floors."
+        },
+        "style": {
+          "type": "string",
+          "enum": ["All Styles", "Villa", "Modern", "Kerala Heritage", "Minimalist"],
+          "description": "Preferred architectural style."
+        },
+        "vastuPriority": {
+          "type": "boolean",
+          "description": "Whether 100% Vastu compliance is required."
+        },
+        "parkingNeeded": {
+          "type": "boolean",
+          "description": "Whether car/bike parking is required."
+        },
+        "poojaRoomNeeded": {
+          "type": "boolean",
+          "description": "Whether dedicated Pooja room is required."
+        },
+        "imageDeliverables": {
+          "type": "array",
+          "description": "Selected visual/image deliverables requested by the user (max 6)."
+        },
+        "referenceImageSummaries": {
+          "type": "array",
+          "description": "Descriptions of user-uploaded reference sketches/photos (max 4)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional architectural notes.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "userEmail",
+        "clientName",
+        "clientPhone",
+        "packageId",
+        "packageName",
+        "amountInr",
+        "paymentMode",
+        "paymentMethod",
+        "paymentReference",
+        "paymentStatus",
+        "plotWidthFt",
+        "plotWidthIn",
+        "plotLengthFt",
+        "plotLengthIn",
+        "totalAreaSqFt",
+        "facing",
+        "bhk",
+        "floors",
+        "style",
+        "vastuPriority",
+        "parkingNeeded",
+        "poojaRoomNeeded",
+        "imageDeliverables",
+        "referenceImageSummaries",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents restricted to the authenticated owner."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PlanOrder" },
+      "description": "Prepaid floor plan orders and image requirement metadata owned by authenticated users."
+    }
+  }
+}

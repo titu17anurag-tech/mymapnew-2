@@ -9,11 +9,11 @@ export const HERO_IMAGES = {
   isometric3D,
   blueprint2D,
   elevationDuplex,
-  // Public static path aliases
-  fallbackVilla: '/images/villa_exterior.jpg',
-  fallbackIsometric: '/images/floorplan_3d.jpg',
-  fallbackBlueprint: '/images/floorplan_2d.jpg',
-  fallbackDuplex: '/images/duplex_elevation.jpg',
+  // Bundled static asset aliases (single deduplicated copy in dist/assets)
+  fallbackVilla: modernVilla,
+  fallbackIsometric: isometric3D,
+  fallbackBlueprint: blueprint2D,
+  fallbackDuplex: elevationDuplex,
 };
 
 export const SAMPLE_PLANS: FloorPlanItem[] = [
