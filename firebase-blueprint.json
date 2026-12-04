@@ -82,8 +82,8 @@
         },
         "clientPhone": {
           "type": "string",
-          "description": "Customer 10-digit WhatsApp/contact phone number.",
-          "minLength": 10,
+          "description": "Customer 10-digit WhatsApp/contact phone number (optional when emailing).",
+          "minLength": 0,
           "maxLength": 20
         },
         "clientCity": {
@@ -113,18 +113,18 @@
         },
         "paymentMethod": {
           "type": "string",
-          "enum": ["UPI", "Card", "NetBanking", "WhatsApp"],
-          "description": "Selected payment method."
+          "enum": ["UPI", "Card", "NetBanking", "WhatsApp", "Email"],
+          "description": "Selected submission or payment method."
         },
         "paymentReference": {
           "type": "string",
-          "description": "Client-entered or generated prepaid transaction reference.",
+          "description": "Client-entered or generated prepaid transaction or requirement reference.",
           "maxLength": 120
         },
         "paymentStatus": {
           "type": "string",
-          "enum": ["prepaid_submitted", "in_progress", "completed", "cancelled"],
-          "description": "Current order lifecycle status."
+          "enum": ["requirement_sent", "prepaid_submitted", "in_progress", "completed", "cancelled"],
+          "description": "Current order or requirement lifecycle status."
         },
         "plotWidthFt": {
           "type": "number",

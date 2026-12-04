@@ -48,9 +48,14 @@ export interface ReferenceImageItem {
 
 export type HouseStyle = 'All Styles' | 'Villa' | 'Modern' | 'Kerala Heritage' | 'Minimalist';
 export type PackageId = 'starter' | 'standard' | 'premium-3d';
-export type PaymentMethod = 'UPI' | 'Card' | 'NetBanking' | 'WhatsApp';
+export type PaymentMethod = 'UPI' | 'Card' | 'NetBanking' | 'WhatsApp' | 'Email';
 export type PaymentMode = 'prepaid' | 'whatsapp';
-export type OrderStatus = 'prepaid_submitted' | 'in_progress' | 'completed' | 'cancelled';
+export type OrderStatus =
+  | 'requirement_sent'
+  | 'prepaid_submitted'
+  | 'in_progress'
+  | 'completed'
+  | 'cancelled';
 
 export interface UserRequirement {
   plotLength: number;

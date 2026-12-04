@@ -16,7 +16,7 @@ import { MyOrdersModal } from './components/MyOrdersModal';
 import { SampleDrawingModal } from './components/SampleDrawingModal';
 import { PlanDetailModal } from './components/PlanDetailModal';
 import { FloatingWhatsApp, AppPlatform } from './components/FloatingWhatsApp';
-import { FloorPlanItem, PackageId, PaymentMode } from './types';
+import { FloorPlanItem, PackageId, PaymentMode, PlanOrderRecord } from './types';
 
 export default function App() {
   const [isRequirementModalOpen, setIsRequirementModalOpen] = useState(false);
@@ -27,15 +27,26 @@ export default function App() {
   const [initialPlanForRequirement, setInitialPlanForRequirement] = useState<string | undefined>(undefined);
   const [initialPackageId, setInitialPackageId] = useState<PackageId>('starter');
   const [initialPaymentMode, setInitialPaymentMode] = useState<PaymentMode | undefined>(undefined);
+  const [templateOrderForRequirement, setTemplateOrderForRequirement] =
+    useState<PlanOrderRecord | null>(null);
 
   const handleOpenRequirement = (
     planTitle?: string,
     packageId: PackageId = 'starter',
     mode?: PaymentMode,
   ) => {
+    setTemplateOrderForRequirement(null);
     setInitialPlanForRequirement(planTitle);
     setInitialPackageId(packageId);
     setInitialPaymentMode(mode);
+    setIsRequirementModalOpen(true);
+  };
+
+  const handleReuseOrder = (order: PlanOrderRecord) => {
+    setTemplateOrderForRequirement(order);
+    setInitialPlanForRequirement(undefined);
+    setInitialPackageId(order.packageId);
+    setInitialPaymentMode(order.paymentMode);
     setIsRequirementModalOpen(true);
   };
 
@@ -117,6 +128,7 @@ export default function App() {
         initialPlan={initialPlanForRequirement}
         initialPackageId={initialPackageId}
         initialPaymentMode={initialPaymentMode}
+        initialOrderData={templateOrderForRequirement}
         onOpenMyOrders={() => setIsMyOrdersOpen(true)}
       />
 
@@ -124,6 +136,7 @@ export default function App() {
         isOpen={isMyOrdersOpen}
         onClose={() => setIsMyOrdersOpen(false)}
         onStartNewOrder={() => handleOpenRequirement(undefined, 'starter', 'prepaid')}
+        onReuseOrder={handleReuseOrder}
       />
 
       <SampleDrawingModal

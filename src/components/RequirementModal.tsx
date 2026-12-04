@@ -31,6 +31,7 @@ import {
   PackageId,
   PaymentMethod,
   PaymentMode,
+  PlanOrderRecord,
   ReferenceImageCategory,
   ReferenceImageItem,
   UserRequirement,
@@ -45,6 +46,7 @@ interface RequirementModalProps {
   initialPlan?: string;
   initialPackageId?: PackageId;
   initialPaymentMode?: PaymentMode;
+  initialOrderData?: PlanOrderRecord | null;
   onOpenMyOrders?: () => void;
 }
 
@@ -109,6 +111,7 @@ export const RequirementModal: React.FC<RequirementModalProps> = ({
   initialPlan,
   initialPackageId,
   initialPaymentMode,
+  initialOrderData,
   onOpenMyOrders,
 }) => {
   const {
@@ -155,6 +158,8 @@ export const RequirementModal: React.FC<RequirementModalProps> = ({
   const [submittingPrepaid, setSubmittingPrepaid] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
   const [whatsappSent, setWhatsappSent] = useState(false);
+  const [savedRequirementId, setSavedRequirementId] = useState<string | null>(null);
+  const [savingRequirement, setSavingRequirement] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [showMessagePreview, setShowMessagePreview] = useState(false);
@@ -167,8 +172,40 @@ export const RequirementModal: React.FC<RequirementModalProps> = ({
     if (isOpen) {
       setConfirmedOrderId(null);
       setWhatsappSent(false);
+      setSavedRequirementId(null);
       setCheckoutError(null);
       clearAuthError();
+
+      if (initialOrderData) {
+        setForm((prev) => ({
+          ...prev,
+          plotWidth: initialOrderData.plotWidthFt,
+          plotWidthInches: initialOrderData.plotWidthIn,
+          plotLength: initialOrderData.plotLengthFt,
+          plotLengthInches: initialOrderData.plotLengthIn,
+          unit: 'ft',
+          facing: initialOrderData.facing,
+          bhk: (initialOrderData.bhk as UserRequirement['bhk']) || prev.bhk,
+          floors: (initialOrderData.floors as UserRequirement['floors']) || prev.floors,
+          style: initialOrderData.style || 'All Styles',
+          vastuPriority: initialOrderData.vastuPriority,
+          parkingNeeded: initialOrderData.parkingNeeded,
+          poojaRoomNeeded: initialOrderData.poojaRoomNeeded,
+          selectedPackageId: initialOrderData.packageId,
+          imageDeliverables:
+            initialOrderData.imageDeliverables.length > 0
+              ? initialOrderData.imageDeliverables
+              : prev.imageDeliverables,
+          clientName: initialOrderData.clientName || prev.clientName,
+          clientCity: initialOrderData.clientCity || prev.clientCity,
+          clientPhone: initialOrderData.clientPhone || prev.clientPhone,
+          clientEmail: initialOrderData.userEmail || prev.clientEmail,
+          additionalNotes: initialOrderData.notes || '',
+        }));
+        setPaymentMode(initialOrderData.paymentMode || 'whatsapp');
+        setStep(1);
+        return;
+      }
 
       if (initialPackageId) {
         setForm((prev) => ({
@@ -190,7 +227,7 @@ export const RequirementModal: React.FC<RequirementModalProps> = ({
         setStep(1);
       }
     }
-  }, [isOpen, initialPlan, initialPackageId, initialPaymentMode]);
+  }, [isOpen, initialPlan, initialPackageId, initialPaymentMode, initialOrderData]);
 
   // Pre-fill client name and email from authenticated user
   useEffect(() => {
@@ -323,7 +360,61 @@ ${referenceImageSummaries.length > 0 ? `Attached Reference Images (${referenceIm
     form.clientEmail.trim() ? `cc=${encodeURIComponent(form.clientEmail.trim())}&` : ''
   }subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(generatedWhatsAppMessage)}`;
 
+  const saveClientRequirementRecord = async (channel: 'WhatsApp' | 'Email') => {
+    if (!user || !user.email || savingRequirement || savedRequirementId) return;
+    setSavingRequirement(true);
+    const reqId = `REQ-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+    const reqPath = `orders/${reqId}`;
+    const cleanName = (form.clientName.trim() || user.displayName || 'Customer').slice(0, 120);
+    const cleanPhone = form.clientPhone.replace(/\D/g, '').slice(0, 20);
+    const payload = {
+      orderId: reqId,
+      userId: user.uid,
+      userEmail: user.email.slice(0, 254),
+      clientName: cleanName,
+      clientPhone: cleanPhone,
+      clientCity: form.clientCity.trim().slice(0, 120),
+      packageId: selectedPackage.id,
+      packageName: selectedPackage.name.slice(0, 120),
+      amountInr: selectedPackage.price,
+      paymentMode: 'whatsapp' as const,
+      paymentMethod: channel as PaymentMethod,
+      paymentReference: `${channel.toUpperCase()}-${Date.now().toString().slice(-6)}`,
+      paymentStatus: 'requirement_sent' as const,
+      plotWidthFt: safeWidthFt,
+      plotWidthIn: safeWidthIn,
+      plotLengthFt: safeLengthFt,
+      plotLengthIn: safeLengthIn,
+      totalAreaSqFt: Number(totalPlotArea.toFixed(2)),
+      facing: form.facing,
+      bhk: form.bhk,
+      floors: form.floors,
+      style: form.style,
+      vastuPriority: form.vastuPriority,
+      parkingNeeded: form.parkingNeeded,
+      poojaRoomNeeded: form.poojaRoomNeeded,
+      imageDeliverables: form.imageDeliverables.slice(0, 6).map((d) => d.slice(0, 80)),
+      referenceImageSummaries: referenceImageSummaries.slice(0, 4),
+      notes: form.additionalNotes.trim().slice(0, 1000),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    };
+
+    try {
+      await setDoc(doc(db, 'orders', reqId), payload);
+      setSavedRequirementId(reqId);
+    } catch (err) {
+      console.error('Failed to save sent requirement to account history:', err);
+      if (err instanceof Error && err.message.includes('Missing or insufficient permissions')) {
+        handleFirestoreError(err, OperationType.CREATE, reqPath);
+      }
+    } finally {
+      setSavingRequirement(false);
+    }
+  };
+
   const handleSendWhatsApp = () => {
+    void saveClientRequirementRecord('WhatsApp');
     const encodedText = encodeURIComponent(generatedWhatsAppMessage);
     const whatsappUrl = `https://wa.me/917706966000?text=${encodedText}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -1182,12 +1273,62 @@ ${referenceImageSummaries.length > 0 ? `Attached Reference Images (${referenceIm
                         </button>
                         <a
                           href={mailtoUrl}
+                          onClick={() => void saveClientRequirementRecord('Email')}
                           className="py-3.5 px-4 bg-[#574D46] dark:bg-[#332C27] hover:bg-[#463E38] dark:hover:bg-[#3F3731] text-[#F4F1EE] border border-transparent dark:border-[#F4F1EE]/20 font-bold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition-colors"
                         >
                           <Mail className="w-4 h-4 text-amber-300" />
                           <span>Send on Email</span>
                         </a>
                       </div>
+
+                      {/* Account Save Status / Optional Login for Saving Sent Requirements */}
+                      {user ? (
+                        <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-700/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="text-emerald-900 dark:text-emerald-200 font-medium">
+                            {savedRequirementId
+                              ? `Saved to Previous Maps & Requirements (${savedRequirementId})`
+                              : 'Sending on WhatsApp or Email automatically saves to your Previous Maps history.'}
+                          </span>
+                          {!savedRequirementId ? (
+                            <button
+                              type="button"
+                              disabled={savingRequirement}
+                              onClick={() => void saveClientRequirementRecord('WhatsApp')}
+                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors disabled:opacity-60 cursor-pointer"
+                            >
+                              {savingRequirement ? 'Saving...' : 'Save to Account'}
+                            </button>
+                          ) : (
+                            onOpenMyOrders && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onClose();
+                                  onOpenMyOrders();
+                                }}
+                                className="px-3 py-1.5 rounded-lg bg-[#574D46] text-[#F4F1EE] font-bold hover:opacity-90 cursor-pointer"
+                              >
+                                View History
+                              </button>
+                            )
+                          )}
+                        </div>
+                      ) : (
+                        <div className="p-3 rounded-xl bg-[#F4F1EE] dark:bg-[#332C27] border border-[#574D46]/15 dark:border-[#F4F1EE]/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="text-slate-600 dark:text-slate-300">
+                            Want to save this requirement &amp; view previous maps later?
+                          </span>
+                          <button
+                            type="button"
+                            disabled={authLoading}
+                            onClick={() => void signInWithGoogle()}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#574D46] dark:bg-amber-400 text-[#F4F1EE] dark:text-[#2E2824] font-bold hover:opacity-90 disabled:opacity-60 cursor-pointer"
+                          >
+                            <LogIn className="w-3.5 h-3.5" />
+                            <span>{authLoading ? 'Signing in...' : 'Sign In'}</span>
+                          </button>
+                        </div>
+                      )}
 
                       <div className="flex items-center justify-between gap-2 text-xs">
                         <span className="text-slate-500 dark:text-slate-300 truncate">

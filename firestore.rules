@@ -107,15 +107,16 @@ service cloud.firestore {
         && isValidId(data.userId)
         && data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 254
         && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120
-        && data.clientPhone is string && data.clientPhone.size() >= 10 && data.clientPhone.size() <= 20
+        && data.clientPhone is string && data.clientPhone.size() <= 20
+        && (data.paymentMode != 'prepaid' || data.clientPhone.size() >= 10)
         && (!('clientCity' in data) || (data.clientCity is string && data.clientCity.size() <= 120))
         && data.packageName is string && data.packageName.size() >= 1 && data.packageName.size() <= 120
         && data.amountInr is number
         && isValidPackageAndAmount(data)
         && data.paymentMode in ['prepaid', 'whatsapp']
-        && data.paymentMethod in ['UPI', 'Card', 'NetBanking', 'WhatsApp']
+        && data.paymentMethod in ['UPI', 'Card', 'NetBanking', 'WhatsApp', 'Email']
         && data.paymentReference is string && data.paymentReference.size() <= 120
-        && data.paymentStatus in ['prepaid_submitted', 'in_progress', 'completed', 'cancelled']
+        && data.paymentStatus in ['requirement_sent', 'prepaid_submitted', 'in_progress', 'completed', 'cancelled']
         && data.plotWidthFt is number && data.plotWidthFt >= 5 && data.plotWidthFt <= 500
         && data.plotWidthIn is number && data.plotWidthIn >= 0 && data.plotWidthIn <= 11
         && data.plotLengthFt is number && data.plotLengthFt >= 5 && data.plotLengthFt <= 500
@@ -139,7 +140,7 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
-    // Customer Prepaid Orders
+    // Customer Prepaid Orders & Sent Requirements
     match /orders/{orderId} {
       allow get: if isSignedIn() && isValidId(orderId) && (existing().userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
@@ -149,7 +150,10 @@ service cloud.firestore {
         && incoming().orderId == orderId
         && incoming().userId == request.auth.uid
         && incoming().userEmail == request.auth.token.email
-        && incoming().paymentStatus == 'prepaid_submitted'
+        && (
+          (incoming().paymentMode == 'prepaid' && incoming().paymentStatus == 'prepaid_submitted') ||
+          (incoming().paymentMode == 'whatsapp' && incoming().paymentStatus == 'requirement_sent')
+        )
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
       allow update: if isSignedIn()
@@ -169,7 +173,7 @@ service cloud.firestore {
             && existing().paymentStatus != 'completed'
             && existing().paymentStatus != 'cancelled'
             && (
-              (existing().paymentStatus == 'prepaid_submitted' && incoming().paymentStatus == 'cancelled' && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'updatedAt'])) ||
+              (existing().paymentStatus in ['prepaid_submitted', 'requirement_sent'] && incoming().paymentStatus == 'cancelled' && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'updatedAt'])) ||
               (incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']))
             )
           )
