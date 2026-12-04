@@ -36,7 +36,17 @@ export const MyOrdersModal: React.FC<MyOrdersModalProps> = ({
   onClose,
   onStartNewOrder,
 }) => {
-  const { user, authReady, authLoading, authError, signInWithGoogle, logout } = useAuth();
+  const {
+    user,
+    authReady,
+    authLoading,
+    authError,
+    canTryRedirectFallback,
+    isInIframe,
+    signInWithGoogle,
+    signInWithGoogleRedirect,
+    logout,
+  } = useAuth();
   const [orders, setOrders] = useState<PlanOrderRecord[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
@@ -172,9 +182,31 @@ Please prioritize my drawing delivery!`;
                 </p>
               </div>
               {authError && (
-                <p className="text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-700/40 rounded-lg px-3 py-2 max-w-sm mx-auto">
-                  {authError}
-                </p>
+                <div className="text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-700/40 rounded-lg px-3 py-2.5 max-w-sm mx-auto space-y-2">
+                  <p>{authError}</p>
+                  {canTryRedirectFallback && (
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+                      <button
+                        type="button"
+                        disabled={authLoading}
+                        onClick={() => void signInWithGoogleRedirect()}
+                        className="px-3 py-1.5 rounded-md bg-[#574D46] dark:bg-amber-400 text-[#F4F1EE] dark:text-[#2E2824] font-bold hover:opacity-90 cursor-pointer"
+                      >
+                        Try Redirect Sign-In
+                      </button>
+                      {isInIframe && (
+                        <a
+                          href={typeof window !== 'undefined' ? window.location.href : '#'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-md border border-[#574D46]/30 dark:border-[#F4F1EE]/30 text-[#574D46] dark:text-[#F4F1EE] font-semibold hover:bg-white/70"
+                        >
+                          Open in New Tab
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
               )}
               <button
                 type="button"

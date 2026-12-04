@@ -46,7 +46,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAppInstall,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { user, signInWithGoogle, logout } = useAuth();
+  const {
+    user,
+    authLoading,
+    authError,
+    canTryRedirectFallback,
+    isInIframe,
+    signInWithGoogle,
+    signInWithGoogleRedirect,
+    logout,
+  } = useAuth();
   const { theme, setTheme } = useTheme();
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
 
@@ -328,14 +337,44 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => void signInWithGoogle()}
-                  className="w-full py-2.5 px-3.5 bg-[#574D46] dark:bg-amber-400 hover:bg-[#463E38] dark:hover:bg-amber-300 text-[#F4F1EE] dark:text-[#2E2824] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>Sign In with Google</span>
-                </button>
+                <div className="space-y-2">
+                  {authError && (
+                    <div className="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-700/40 text-[11px] text-red-700 dark:text-red-300 space-y-2">
+                      <p className="leading-snug">{authError}</p>
+                      {canTryRedirectFallback && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            disabled={authLoading}
+                            onClick={() => void signInWithGoogleRedirect()}
+                            className="px-2.5 py-1 rounded bg-[#574D46] text-white font-semibold hover:opacity-90 cursor-pointer"
+                          >
+                            Use Redirect Sign-In
+                          </button>
+                          {isInIframe && (
+                            <a
+                              href={typeof window !== 'undefined' ? window.location.href : '#'}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1 rounded border border-[#574D46]/30 text-[#574D46] dark:text-[#F4F1EE] font-semibold hover:bg-white/60"
+                            >
+                              Open in New Tab
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    disabled={authLoading}
+                    onClick={() => void signInWithGoogle()}
+                    className="w-full py-2.5 px-3.5 bg-[#574D46] dark:bg-amber-400 hover:bg-[#463E38] dark:hover:bg-amber-300 text-[#F4F1EE] dark:text-[#2E2824] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                  >
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span>{authLoading ? 'Signing in...' : 'Sign In with Google'}</span>
+                  </button>
+                </div>
               )}
             </div>
           </aside>
